@@ -20,7 +20,7 @@ class Service:
         self.library = library
 
     def pieces(self):
-        return self.library.all()
+        return sorted(self.library.all(), key=lambda m: not m.get("public"))      # the owner's pieces first
 
     def add_music(self, filename, data):
         """A MusicXML or MIDI file. Returns the new piece's details."""
@@ -45,7 +45,8 @@ class Service:
         root = importer.parse(xml)
         layout = importer.layout(root)
         if layout:
-            layout["pages"] = sizes(pid, pages) if sizes else []
+            layout["pages"] = sizes(pid, pages) if sizes else meta.get("page_sizes", [])
+            pages = len(layout["pages"])
         notes = {n.get("id"): (n.get("ai"), n.get("hint")) for n in root.iter("note") if n.get("ai") or n.get("hint")}
         return {"theory": tutor.explain(root, meta["instruments"], scanned), "marks": notes, "meta": meta,
                 "xml": importer.plain(root).decode(), "show": show, "pages": pages, "layout": layout,
@@ -124,6 +125,31 @@ class Service:
         bar = body.get("bar") if isinstance(body.get("bar"), int) else 0
         history = [h for h in body.get("history", []) if isinstance(h, dict)][-3:]
         return ask.answer(str(body.get("q", "")), root, meta, max(0, bar), history)
+
+    def sync_public(self, index):
+        """Website: put the owner's published pieces on this visitor's shelf, and take away withdrawn ones."""
+        lib, now = self.library, {}
+        for p in index:
+            now[p["id"]] = p
+        for meta in lib.all():
+            if meta.get("public") and (meta["id"] not in now or now[meta["id"]]["version"] != meta.get("version")):
+                lib.delete(meta["id"])
+        have = {m["id"] for m in lib.all()}
+        for pid, p in now.items():
+            if pid not in have:
+                lib.folder(pid).mkdir()
+                lib._write(pid, {"opened": 0, "minutes": 0, "tricky": [], "composer": "", "instruments": {}, **p})
+
+    def needs_score(self, pid):
+        """Website: has this published piece not been fetched yet?"""
+        try:
+            return bool(self.library.meta(pid).get("public")) and not (self.library.folder(pid) / "score.musicxml").exists()
+        except KeyError:
+            return False
+
+    def put_score(self, pid, xml, exact):
+        (self.library.folder(pid) / "score.musicxml").write_bytes(xml)
+        (self.library.folder(pid) / "exact.json").write_text(exact)
 
     def add_samples(self, folder):
         """First start: put a few pieces on the shelf so there is something to play."""

@@ -2,7 +2,7 @@ import { audio } from "./sound.js";
 import { call, onStage, WEB } from "./backend.js";
 import { Player } from "./player.js";
 import { Score, toolkit } from "./score.js";
-import { PageView } from "./page.js";
+import { PageView, pageUrl } from "./page.js";
 import { Cursor } from "./cursor.js";
 import { Keys } from "./keys.js";
 import { DYN, INSTRUMENTS } from "./words.js";
@@ -100,7 +100,7 @@ async function shelf() {
       await api("/" + m.id, { method: "DELETE" }); await shelf();
     });
     const mins = Math.round(m.minutes || 0);
-    const cover = make("article", { className: "cover" }, face, make("div", { className: "foot" }, make("span", { textContent: mins ? `${mins} min practised` : ok ? "Not practised yet" : "" }), del));
+    const cover = make("article", { className: "cover" }, face, make("div", { className: "foot" }, make("span", { textContent: (mins ? `${mins} min practised` : ok ? "Not practised yet" : "") + (m.published ? ", public" : "") }), ...(m.public ? [] : [del])));
     cover.style.setProperty("--c", m.status === "failed" ? "#7c3524" : c);
     return cover;
   });
@@ -141,7 +141,8 @@ async function open(id, keep = false) {
   $("#home").hidden = true; $("#reader").hidden = $("#controls").hidden = false;
   $("#title").textContent = data.meta.title; $("#composer").textContent = data.meta.composer;
   document.title = data.meta.title + " · Scoreplay";
-  $("#notice").hidden = !data.meta.notice; $("#notice").textContent = data.meta.notice || "";
+  const credit = data.meta.public && data.meta.credit ? data.meta.credit + ". " : "", note = credit + (data.meta.public ? data.meta.scanned ? "Read from the page by AI, so trust the page over the bubbles." : "" : data.meta.notice || "");
+  $("#notice").hidden = !note; $("#notice").textContent = note;
   $("#warn").hidden = !data.show.warnings.length; $("#warn").textContent = data.show.warnings.length;
   player.load(data.show);
   $("#hands").hidden = !data.show.parts.some(p => p.staves === 2);
@@ -409,7 +410,7 @@ function seg(options, value, pick) {
 const check = (text, on, fn) => { const i = make("input", { type: "checkbox", checked: on }); i.onchange = () => fn(i.checked); return make("label", { className: "check" }, i, make("span", { textContent: text })); };
 const h3 = t => make("h3", { textContent: t });
 const para = t => make("p", { textContent: t });
-const TITLES = { ai: "Ask and check", names: "Note names", view: "Reading", sound: "Instruments", marks: "What the marks mean", fix: "Fix notes", loop: "Loop" };
+const TITLES = { publish: "Publish", ai: "Ask and check", names: "Note names", view: "Reading", sound: "Instruments", marks: "What the marks mean", fix: "Fix notes", loop: "Loop" };
 
 function showPanel(name) {
   const was = panel, box = $("#panel");
@@ -474,7 +475,33 @@ const PANELS = {
   },
   fix: fixPanel,
   ai: aiPanel,
+  publish: publishPanel,
 };
+
+// --------------------------------------------------------------- publishing
+const SITE = "https://itzzmeeneha.github.io/ScorePlay/";
+let pub = { allowed: false }, pubTimer;
+async function pubState() { if (WEB) return; pub = await api2("api/publish"); $("#publish").hidden = !pub.allowed; $("#ownsite").hidden = !pub.allowed; }
+function publishPanel() {
+  const m = piece.meta, out = [], on = !!m.published;
+  const go = guard(async body => { piece.meta = await api(`/${m.id}/publish`, { method: "POST", json: body }); await pubState(); showPanel("publish"); });
+  if (pub.busy) { out.push(para("Updating the website. This can take a minute or two.")); }
+  else if (pub.error) out.push(para(pub.error));
+  else if (pub.done) out.push(para("Sent to the website. It appears there within a few minutes."));
+  if (on) out.push(para("This piece is public: anyone can see its pages, hear it and download it. Changes you make here stay private until you update it."));
+  else out.push(para("This piece is private. Publishing lets anyone in the world see its pages, hear it and download it. Copies people save can't be taken back."));
+  const credit = make("input", { type: "text", value: m.credit || "", placeholder: "Composer, edition and licence", ariaLabel: "Credit", maxLength: 200 });
+  credit.onkeydown = e => e.stopPropagation();
+  const may = make("input", { type: "checkbox" }), send = make("button", { className: "act", textContent: on ? "Update the public copy" : "Publish to website", disabled: true });
+  may.onchange = () => send.disabled = !may.checked || pub.busy;
+  send.onclick = () => go({ on: true, may_share: may.checked, credit: credit.value });
+  out.push(h3("Credit shown with it"), make("div", { className: "row" }, credit),
+    make("label", { className: "check" }, may, make("span", { textContent: "I am allowed to share this: it is out of copyright in this edition, I wrote it, or its licence permits it." })),
+    make("div", { className: "seg" }, send, ...(on ? [make("button", { className: "act", textContent: "Take it off the website", disabled: pub.busy, onclick: () => go({ on: false }) })] : [])));
+  if (on) out.push(h3("Website"), make("a", { href: SITE, target: "_blank", rel: "noopener", textContent: "Open the public website" }));
+  if (pub.busy) { clearTimeout(pubTimer); pubTimer = setTimeout(guard(async () => { await pubState(); if (panel === "publish" && piece) showPanel("publish"); }), 2500); }
+  return out;
+}
 
 // ---------------------------------------------------------------- questions
 let talk = [], aiState = null, asking = false;
@@ -621,8 +648,8 @@ function aiPanel() {
   else {
     const r = meta.report;
     if (meta.checked) out.push(para(r ? `Checked. ${r.bars.length} ${r.bars.length === 1 ? "bar was" : "bars were"} corrected by three readings agreeing, and ${r.rules} notes by tie rules.` + (r.kept ? ` ${r.kept} bars you edited were left alone.` : "") : "Read three times when you added it."));
-    else out.push(para("Not checked yet. The checker reads every page twice more and lets the readings vote. Bars you corrected are left alone, and you can undo."));
-    if (!meta.checked) out.push(make("button", { className: "act", textContent: "Check this piece", onclick: guard(async () => { await api(`/${meta.id}/check`, { method: "POST" }); Object.assign(piece.meta, { checking: true, page: 1 }); showPanel("ai"); }) }));
+    else if (!meta.public) out.push(para("Not checked yet. The checker reads every page twice more and lets the readings vote. Bars you corrected are left alone, and you can undo."));
+    if (!meta.checked && !meta.public) out.push(make("button", { className: "act", textContent: "Check this piece", onclick: guard(async () => { await api(`/${meta.id}/check`, { method: "POST" }); Object.assign(piece.meta, { checking: true, page: 1 }); showPanel("ai"); }) }));
     if (meta.checked && piece.can_undo && r) out.push(make("button", { className: "act", textContent: "Undo the last change", onclick: () => change({ kind: "undo" }) }));
   }
   if (voted.length) out.push(h3("Corrected for you"), chips(voted));
@@ -720,7 +747,7 @@ function fixPanel() {
       make("div", { className: "row" }, many, make("button", { className: "act", textContent: "Join", onclick: () => change({ kind: "regroup", value: +many.value }) })));
   }
   if (piece.pages && score === clean) {
-    const src = k => `api/pieces/${piece.meta.id}/page/${k}`;
+    const src = k => pageUrl(piece.meta, k);
     const img = make("img", { className: "scan", src: src(scanPage), alt: "Your original page" }), v = make("div", { className: "scanview" + (bigScan ? " big" : "") }, img);
     img.onclick = () => v.classList.toggle("big", bigScan = !bigScan);
     out.push(h3("Your original, to compare"));
@@ -791,7 +818,15 @@ addEventListener("pagehide", savePractice);
 
 applyPrefs();
 hero(); keys.piano();
+const here = new URLSearchParams(location.search);
+if (!WEB) {
+  pubState().catch(() => {});
+  if (here.has("upload")) { $("#drop").classList.add("over"); setTimeout(() => $("#drop").classList.remove("over"), 1600); $("#drop").scrollIntoView({ block: "center" }); $("#choose").focus(); }
+}
 if (WEB) {
+  if (here.has("owner")) { store.set("owner", here.get("owner") !== "0"); history.replaceState(null, "", location.pathname); }
+  const mine = store.get("owner", false);
+  $("#mine").hidden = !mine; $("#getapp").hidden = mine;
   $("#file").accept = ".mxl,.musicxml,.xml,.mid,.midi,.mscz";
   onStage(t => { $("#stage").hidden = !t; $("#stage").textContent = t + ". The first visit takes a little while."; });
 }

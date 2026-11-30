@@ -1,6 +1,8 @@
 // The original page: your own sheet as a picture, with bubbles and highlights laid on top.
 import { Score, el } from "./score.js";
 
+export const pageUrl = (meta, n) => meta.public ? `shelf/${meta.id}/page-${n}.webp?v=${meta.version}` : `api/pieces/${meta.id}/page/${n}`;
+
 export class PageView extends Score {
   async draw(_, show, names, piece) {
     this.show = show; this.layout = piece.layout;
@@ -13,7 +15,7 @@ export class PageView extends Score {
     const pages = L.pages.map(([w, h], i) => {
       const p = document.createElement("div"), img = new Image();
       p.className = "page original"; p.style.width = width + "px"; p.style.height = Math.round(width * h / w) + "px";
-      img.src = `api/pieces/${piece.meta.id}/page/${i + 1}`; img.alt = `Page ${i + 1} of your sheet`; img.draggable = false;
+      img.src = pageUrl(piece.meta, i + 1); img.alt = `Page ${i + 1} of your sheet`; img.draggable = false;
       p.append(img);
       p._svg = el("svg", { class: "over", width: "100%", height: "100%", viewBox: `0 0 ${w} ${h}` }, p);
       p._k = width / w;

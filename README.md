@@ -6,7 +6,17 @@ A sheet music reader you can listen to. It runs only on your Mac.
 
 https://itzzmeeneha.github.io/ScorePlay/ plays MusicXML and MIDI in any visitor's browser: the Python runs there
 too (Pyodide), so there is no server and files are never uploaded. Reading PDFs and photos needs the app below.
-To update the website: `.venv/bin/python build_site.py`, then publish `site/` to the `gh-pages` branch.
+Visitors can also play the pieces the owner has published, and add their own MusicXML or MIDI privately.
+
+## Publish a piece (owner only)
+
+1. Start Scoreplay on the Mac and upload the PDF or photo. Once, press **Open my website** there: it adds an
+   **Upload a PDF or photo** button to the website in that browser, which opens the app.
+2. Check the notes, open **Publish**, write the credit, tick that you may share it, and press **Publish to website**.
+3. **Take it off the website** withdraws it.
+
+Publishing uses the owner's own GitHub sign-in and is switched on with `git config scoreplay.publish true`.
+To update the website after changing code: `.venv/bin/python -c "from reader import publish; from pathlib import Path; from reader.library import Library; l = Library.__new__(Library); l.base = Path('data'); publish.push(l)"`
 
 ## Start it
 
@@ -58,6 +68,8 @@ Then open http://127.0.0.1:5151. Press Ctrl+C in the Terminal window to stop.
 | `reader/scanner.py` | Runs the AI on PDFs and photos |
 | `reader/repair.py` | Mends bars that came out too long |
 | `reader/locator.py`, `reader/placer.py` | Find the printed notes and tie bubbles to them |
+| `reader/publish.py`, `build_site.py` | Put chosen pieces on the public website |
+| `reader/service.py` | Answers the page, in the app and on the website |
 | `reader/editor.py`, `reader/marks.py` | Corrections, tempo, jumps |
 | `reader/library.py` | Saves your pieces in `data/` |
 | `static/` | The page you see (HTML, CSS, JavaScript). The collage look is `collage.css` |

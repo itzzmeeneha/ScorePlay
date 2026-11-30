@@ -4,12 +4,13 @@ Start it with:  ./start.command      then open http://127.0.0.1:5151
 """
 import re
 import threading
+import time
 from pathlib import Path
 
 from flask import Flask, Response, abort, jsonify, request, send_from_directory
 from PIL import Image
 
-from reader import editor, examples, importer, ondevice
+from reader import editor, examples, importer, ondevice, publish
 from reader.library import Library
 from reader.scanner import Worker
 from reader.service import Service
@@ -36,6 +37,7 @@ def only_this_computer():
 @app.after_request
 def headers(r):
     r.headers["X-Content-Type-Options"] = "nosniff"
+    r.headers["X-Frame-Options"] = "DENY"              # no other site may wrap this page and trick a click
     if not request.path.startswith(("/static/sounds", "/static/vendor", "/static/fonts")):
         r.headers["Cache-Control"] = "no-cache"
     return r
@@ -102,7 +104,10 @@ def change_piece(pid):
 
 @app.delete("/api/pieces/<pid>")
 def delete_piece(pid):
+    was = library.meta(pid).get("published")
     library.delete(pid)
+    if was and publish.allowed():
+        publish.start(library)
     return jsonify(ok=True)
 
 
@@ -142,6 +147,28 @@ def download(pid):
     name, xml = service.download(pid)
     return Response(xml, mimetype="application/vnd.recordare.musicxml+xml",
                     headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+
+@app.get("/api/publish")
+def publish_state():
+    return jsonify(allowed=publish.allowed(), **{k: publish.state[k] for k in ("busy", "error", "done")})
+
+
+@app.post("/api/pieces/<pid>/publish")
+def publish_piece(pid):
+    if not publish.allowed():
+        return jsonify(error="Publishing is not switched on here."), 403
+    body, meta = request.get_json(), library.meta(pid)
+    if body.get("on"):
+        if meta["status"] != "ready":
+            return jsonify(error="This piece isn't ready yet."), 400
+        if body.get("may_share") is not True:
+            return jsonify(error="Please confirm that you are allowed to share this piece."), 400
+        library.update(pid, published=time.time(), credit=str(body.get("credit", ""))[:200].strip())
+    else:
+        library.update(pid, published=None)
+    publish.start(library)
+    return jsonify(library.meta(pid))
 
 
 @app.get("/api/examples")

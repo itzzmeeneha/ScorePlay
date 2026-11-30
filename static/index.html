@@ -31,7 +31,11 @@
       <h2>Put your sheet music here</h2>
       <p>PDF, phone photo, MusicXML or MIDI. Files stay on this Mac.</p>
     </div>
+    <div class="choices">
+    <a class="main" id="mine" hidden target="_blank" rel="noopener" href="http://127.0.0.1:5151/?upload=1" title="Opens Scoreplay on this Mac. Start it first.">Upload a PDF or photo</a>
+    <a class="main" id="ownsite" hidden target="_blank" rel="noopener" href="https://itzzmeeneha.github.io/ScorePlay/?owner=1">Open my website</a>
     <button class="main" id="choose">Choose a file</button>
+    </div>
     <input type="file" id="file" hidden multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.webp,.bmp,.tif,.tiff,.mxl,.musicxml,.xml,.mid,.midi,.mscz">
   </section>
 
@@ -55,6 +59,7 @@
       <button data-panel="sound" title="Instruments and hands">Instruments</button>
       <button data-panel="marks" title="What the marks mean">Marks</button>
       <button data-panel="ai" title="Theory and checking">Ask and check</button>
+      <button data-panel="publish" id="publish" hidden title="Put this piece on your website">Publish</button>
       <button data-panel="fix" title="Correct wrong notes">Fix notes <b id="warn" hidden></b></button>
     </nav>
     <span class="tear down"></span>
