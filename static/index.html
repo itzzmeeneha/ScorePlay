@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scoreplay</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%233b2914'/><rect y='6' width='32' height='4' fill='%23b3331c'/><path d='M4 13h7v15H4zM12.5 13h7v15h-7zM21 13h7v15h-7z' fill='%23fdfdfa'/></svg>">
-<link rel="stylesheet" href="/static/style.css">
-<link rel="stylesheet" href="/static/collage.css">
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/collage.css">
 </head>
 <body>
 <main id="home">
   <div class="collage">
   <div class="sky"><span class="tear down"></span></div>
-  <img class="art" id="vinyl" src="/static/art/vinyl.png" alt="">
-  <img class="art" id="sax" src="/static/art/sax.png" alt="">
+  <img class="art" id="vinyl" src="static/art/vinyl.png" alt="">
+  <img class="art" id="sax" src="static/art/sax.png" alt="">
   <header class="masthead">
     <h1 aria-label="Scoreplay"><i>S</i><i>c</i><i>o</i><i>r</i><i>e</i><i>p</i><i>l</i><i>a</i><i>y</i></h1>
     <p>Hear the page before you play it.</p>
@@ -37,9 +37,10 @@
 
   <section class="shelf">
     <h2>Your shelf</h2>
+    <p id="stage" hidden></p>
     <div id="covers"></div>
-    <img class="art" id="accordion" src="/static/art/accordion.png" alt="">
-    <img class="art" id="gramophone" src="/static/art/gramophone.png" alt="">
+    <img class="art" id="accordion" src="static/art/accordion.png" alt="">
+    <img class="art" id="gramophone" src="static/art/gramophone.png" alt="">
   </section>
 </main>
 
@@ -91,6 +92,6 @@
 
 <div id="pop" hidden></div>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="/static/js/app.js"></script>
+<script type="module" src="static/js/app.js"></script>
 </body>
 </html>

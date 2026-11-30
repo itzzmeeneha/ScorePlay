@@ -6,3 +6,4 @@ testing/scores/
 testing/rejected/cache/
 *.log
 .claude/
+site/

@@ -2,6 +2,12 @@
 
 A sheet music reader you can listen to. It runs only on your Mac.
 
+## Use it online
+
+https://itzzmeeneha.github.io/ScorePlay/ plays MusicXML and MIDI in any visitor's browser: the Python runs there
+too (Pyodide), so there is no server and files are never uploaded. Reading PDFs and photos needs the app below.
+To update the website: `.venv/bin/python build_site.py`, then publish `site/` to the `gh-pages` branch.
+
 ## Start it
 
 Double-click `start.command`, or run:

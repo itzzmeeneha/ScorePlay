@@ -1,4 +1,5 @@
 import { audio } from "./sound.js";
+import { call, onStage, WEB } from "./backend.js";
 import { Player } from "./player.js";
 import { Score, toolkit } from "./score.js";
 import { PageView } from "./page.js";
@@ -12,13 +13,7 @@ const store = {
   set(k, v) { try { localStorage["uc." + k] = JSON.stringify(v); } catch { /* private window */ } },
 };
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const api = async (url, opt = {}) => {
-  if (opt.json) opt = { ...opt, body: JSON.stringify(opt.json), headers: { "Content-Type": "application/json" } };
-  const r = await fetch("/api/pieces" + url, opt);
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || "Something went wrong. Is the app still running?");
-  return data;
-};
+const api = (url, opt = {}) => call("api/pieces" + url, opt);
 let toastTimer;
 const toast = msg => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 5500); };
 const guard = fn => async (...a) => { try { return await fn(...a); } catch (e) { console.error(e); toast(e.message); } };
@@ -88,7 +83,7 @@ async function shelf() {
     const face = make("button", { className: "face" });
     face.append(make("div", { className: "plate" }, make("b", { textContent: m.title }), make("span", { textContent: m.composer || "" })));
     if (ok && m.upgrading) face.append(make("div", { className: "state", textContent: "Matching the notes to your original page. You can already play it." }));
-    else if (ok && pic) face.append(make("img", { className: "pic", src: `/static/art/${pic}.png`, alt: "" }));
+    else if (ok && pic) face.append(make("img", { className: "pic", src: `static/art/${pic}.png`, alt: "" }));
     else {
       const text = m.status === "failed" ? m.error : m.status === "waiting" ? "Waiting to be read" : m.page ? `${m.stage === "checking" ? "Double-checking" : "Reading"} page ${m.page} of ${m.pages}. Each page is read three times, so allow two to three minutes.` : "Preparing pages";
       const s = make("div", { className: "state", textContent: text });
@@ -116,8 +111,7 @@ async function shelf() {
 async function add(files) {
   for (const f of files) {
     try {
-      const body = new FormData(); body.append("file", f);
-      const m = await api("", { method: "POST", body });
+      const m = await api("", { method: "POST", file: f });
       if (m.status === "ready" && files.length === 1) return await open(m.id);
       await shelf();
       if (m.status !== "ready") toast(`Reading “${m.title}”. Open it from the shelf when it's done.`);
@@ -495,7 +489,7 @@ function askBox() {
     talk.push(entry); talk = talk.slice(-12);
     showPanel("ai");
     try {
-      Object.assign(entry, await api2("/api/ask", { q, piece: piece.meta.id, bar: selectedBar, history: talk.filter(t => t.answer && t.piece === piece.meta.id).slice(-3).map(t => ({ q: t.q, a: t.answer })) }));
+      Object.assign(entry, await api2("api/ask", { q, piece: piece.meta.id, bar: selectedBar, history: talk.filter(t => t.answer && t.piece === piece.meta.id).slice(-3).map(t => ({ q: t.q, a: t.answer })) }));
     } catch (e) { entry.answer = e.message; entry.source = "none"; }
     asking = false;
     if (panel === "ai" && piece) showPanel("ai");
@@ -518,17 +512,12 @@ function askBox() {
     for (const q of ["Explain this bar", "What key is this piece in?", "Which bars are hardest?", "How do I count this bar?", "What is a perfect cadence?", "Notes of Ebm7"]) s.append(make("button", { textContent: q, onclick: () => send(q) }));
     out.push(s);
   }
-  if (aiState === null) { aiState = ""; fetch("/api/ask").then(r => r.json()).then(d => { aiState = d.state; if (panel === "ai" && piece && !asking) showPanel("ai"); }).catch(() => {}); }
+  if (aiState === null) { aiState = ""; api2("api/ask").then(d => { aiState = d.state; if (panel === "ai" && piece && !asking) showPanel("ai"); }).catch(() => {}); }
   if (aiState === "off") out.push(para("Facts and theory are worked out exactly. For open questions, turn on Apple Intelligence in System Settings: it is free and stays on this Mac."));
   setTimeout(() => { if (document.activeElement === document.body && talk.length) input.focus({ preventScroll: true }); list.scrollTop = list.scrollHeight; });
   return out;
 }
-async function api2(url, body) {
-  const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || "Something went wrong. Is the app still running?");
-  return d;
-}
+const api2 = (url, body) => call(url, body ? { method: "POST", json: body } : {});
 
 // -------------------------------------------------------- marks, by example
 const ALIAS = { sf: "sfz", fz: "sfz", sffz: "sfz", rf: "sfz", rfz: "sfz", sfp: "fp", sfpp: "fp", ffff: "fff", pppp: "ppp", spiccato: "staccatissimo", "wavy-line": "trill-mark" };
@@ -538,7 +527,7 @@ function marksPanel() {
   const here = [...new Set(piece.show.terms.map(t => ALIAS[t] || t))], box = make("div", { className: "marklist" });
   let order = showAll && allMarks ? allMarks.map(m => m.name) : here;
   const info = n => allMarks?.find(m => m.name === n);
-  if (!allMarks) api2("/api/examples").then(d => { allMarks = d; if (panel === "marks" && piece) showPanel("marks"); }).catch(() => {});
+  if (!allMarks) api2("api/examples").then(d => { allMarks = d; if (panel === "marks" && piece) showPanel("marks"); }).catch(() => {});
   if (openMark && !order.includes(openMark)) order = [openMark, ...order];
   for (const n of order) if (info(n) && (!markFilter || (n + info(n).sign + info(n).text).toLowerCase().includes(markFilter))) box.append(markCard(n, info(n)));
   const out = [seg([["here", "In this piece"], ["all", "All marks"]], showAll ? "all" : "here", v => { showAll = v === "all"; markFilter = ""; showPanel("marks"); })];
@@ -561,7 +550,7 @@ function markCard(name, m) {
   const fill = guard(async () => {
     if (body.children.length) return;
     body.append(para("Loading the example"));
-    const ex = EX[name] ||= await api2("/api/examples/" + encodeURIComponent(name));
+    const ex = EX[name] ||= await api2("api/examples/" + encodeURIComponent(name));
     exKit ||= toolkit().then(() => new verovio.toolkit());
     const kit = await exKit;
     body.replaceChildren(make("p", { className: "tip", textContent: ex.tip }));
@@ -705,7 +694,13 @@ function fixPanel() {
   out.push(h3("Jumps for this bar"), grid(jump("Segno", "segno", "The fancy S sign: where D.S. goes back to"), jump("D.S.", "dalsegno"), jump("To Coda", "tocoda"), jump("Coda", "coda"), jump("D.C.", "dacapo"), jump("Fine", "fine"), jump("Clear", "none")));
   const bpm = make("input", { type: "number", min: 20, max: 300, value: Math.round(piece.show.tempo[0]?.bpm || 100), ariaLabel: "Quarter notes per minute" });
   out.push(h3("Written tempo"), make("div", { className: "row" }, bpm, make("button", { className: "act", textContent: "Set tempo", onclick: () => change({ kind: "tempo", value: +bpm.value }) })));
-  const save = make("a", { className: "act", textContent: "Save a copy", href: `/api/pieces/${piece.meta.id}/download` });
+  const save = make("a", { className: "act", textContent: "Save a copy", href: `api/pieces/${piece.meta.id}/download` });
+  if (WEB) save.onclick = guard(async e => {
+    e.preventDefault();
+    const d = await api(`/${piece.meta.id}/download`), url = URL.createObjectURL(new Blob([d.xml], { type: "application/vnd.recordare.musicxml+xml" }));
+    make("a", { href: url, download: d.name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  });
   save.style.cssText = "text-decoration:none;color:inherit;border-radius:6px;padding:.4em .75em";
   out.push(make("div", { className: "row" }, make("button", { className: "act", textContent: "Undo", disabled: !piece.can_undo, onclick: () => change({ kind: "undo" }) }), save));
   const doubts = Object.keys(piece.layout?.notes || {}).filter(id => piece.layout.notes[id][4] && score.show.info[id]);
@@ -725,7 +720,7 @@ function fixPanel() {
       make("div", { className: "row" }, many, make("button", { className: "act", textContent: "Join", onclick: () => change({ kind: "regroup", value: +many.value }) })));
   }
   if (piece.pages && score === clean) {
-    const src = k => `/api/pieces/${piece.meta.id}/page/${k}`;
+    const src = k => `api/pieces/${piece.meta.id}/page/${k}`;
     const img = make("img", { className: "scan", src: src(scanPage), alt: "Your original page" }), v = make("div", { className: "scanview" + (bigScan ? " big" : "") }, img);
     img.onclick = () => v.classList.toggle("big", bigScan = !bigScan);
     out.push(h3("Your original, to compare"));
@@ -796,5 +791,9 @@ addEventListener("pagehide", savePractice);
 
 applyPrefs();
 hero(); keys.piano();
+if (WEB) {
+  $("#file").accept = ".mxl,.musicxml,.xml,.mid,.midi,.mscz";
+  onStage(t => { $("#stage").hidden = !t; $("#stage").textContent = t + ". The first visit takes a little while."; });
+}
 shelf().catch(e => toast(e.message));
 toolkit().catch(e => toast(e.message));

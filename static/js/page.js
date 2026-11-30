@@ -13,7 +13,7 @@ export class PageView extends Score {
     const pages = L.pages.map(([w, h], i) => {
       const p = document.createElement("div"), img = new Image();
       p.className = "page original"; p.style.width = width + "px"; p.style.height = Math.round(width * h / w) + "px";
-      img.src = `/api/pieces/${piece.meta.id}/page/${i + 1}`; img.alt = `Page ${i + 1} of your sheet`; img.draggable = false;
+      img.src = `api/pieces/${piece.meta.id}/page/${i + 1}`; img.alt = `Page ${i + 1} of your sheet`; img.draggable = false;
       p.append(img);
       p._svg = el("svg", { class: "over", width: "100%", height: "100%", viewBox: `0 0 ${w} ${h}` }, p);
       p._k = width / w;

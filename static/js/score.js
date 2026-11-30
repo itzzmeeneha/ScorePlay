@@ -8,7 +8,7 @@ export function toolkit() {
   // later, the "ready" signal may already have passed and never comes again.
   return kit ||= new Promise((done, fail) => {
     const s = document.createElement("script");
-    s.src = "/static/vendor/verovio-toolkit-wasm.js";
+    s.src = new URL("../vendor/verovio-toolkit-wasm.js", import.meta.url).href;
     s.onload = () => { verovio.module.onRuntimeInitialized = () => done(new verovio.toolkit()); };
     s.onerror = () => { kit = null; fail(new Error("The score drawing part could not load. Reload the page.")); };
     document.head.append(s);

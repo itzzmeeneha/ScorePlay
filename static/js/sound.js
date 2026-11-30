@@ -1,4 +1,6 @@
 // The instruments: a synthesizer that plays real recorded samples.
+import { bigFile } from "./backend.js";
+
 let ready = null, ctx, synth, master, made = 16;
 
 export const audio = {
@@ -9,8 +11,8 @@ export const audio = {
     ready ||= (async () => {
       ctx = new AudioContext({ latencyHint: "interactive" });
       ctx.resume();
-      const { WorkletSynthesizer } = await import("/static/vendor/spessasynth.js");
-      await ctx.audioWorklet.addModule("/static/vendor/spessasynth_processor.min.js");
+      const { WorkletSynthesizer } = await import("../vendor/spessasynth.js");
+      await ctx.audioWorklet.addModule(new URL("../vendor/spessasynth_processor.min.js", import.meta.url).href);
       synth = new WorkletSynthesizer(ctx);
       master = ctx.createGain();
       synth.connect(master);
@@ -19,7 +21,7 @@ export const audio = {
       Object.assign(limit.threshold, { value: -4 }); Object.assign(limit.ratio, { value: 16 });
       Object.assign(limit.knee, { value: 2 }); Object.assign(limit.attack, { value: .002 });
       master.connect(lift).connect(limit).connect(ctx.destination);
-      const bank = await (await fetch("/static/sounds/GeneralUser-GS.sf2")).arrayBuffer();
+      const bank = await bigFile(new URL("../sounds/GeneralUser-GS.sf2", import.meta.url).href);
       await synth.soundBankManager.addSoundBank(bank, "main");
       await synth.isReady;
     })().catch(e => { ready = null; throw e; });

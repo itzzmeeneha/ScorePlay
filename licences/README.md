@@ -8,5 +8,7 @@
 | GeneralUser GS 2.0.3 by S. Christian Collins | `static/sounds/GeneralUser-GS.sf2`, unmodified | Its own licence, see the file |
 | Bodoni Moda, Atkinson Hyperlegible Next | `static/fonts/` | SIL OFL 1.1 |
 | homr, reads pictures of music. Source: https://github.com/liebharc/homr | Not included; installed by `requirements.txt` | AGPL-3.0 |
+| Pyodide 0.29.0 (Python in the browser) and lxml | Website only, loaded from jsDelivr | MPL-2.0, BSD-3-Clause |
+| mido, packaging | Website only, inside `py/scoreplay.zip` with their licences | MIT, Apache-2.0 or BSD |
 
 Flask, waitress, lxml, mido and homr's own helpers are also installed separately under their own licences.

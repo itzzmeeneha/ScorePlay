@@ -55,11 +55,10 @@ def make_pages(src, folder):
 
 def read_page(png):
     """Run the AI on one page. Returns the MusicXML root or None if it found no music."""
-    homr = Path(sys.executable).parent / "homr"
     log = png.with_suffix(".log")
     with open(log, "w") as f:
         try:
-            subprocess.run([str(homr), "--no-title", str(png)], stdout=f, stderr=subprocess.STDOUT,
+            subprocess.run([sys.executable, "-c", "from homr.main import main; main()", "--no-title", str(png)], stdout=f, stderr=subprocess.STDOUT,
                            timeout=PAGE_TIMEOUT, env={**os.environ, "OMP_NUM_THREADS": "4"})
         except (subprocess.TimeoutExpired, FileNotFoundError):
             return None
