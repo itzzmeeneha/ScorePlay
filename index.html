@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-web="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; connect-src 'self' data: blob: https://cdn.jsdelivr.net; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Hear your sheet music: note names, a moving line, any speed. Free, and your files stay in your browser.">
+<title>Scoreplay</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%233b2914'/><rect y='6' width='32' height='4' fill='%23b3331c'/><path d='M4 13h7v15H4zM12.5 13h7v15h-7zM21 13h7v15h-7z' fill='%23fdfdfa'/></svg>">
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/collage.css">
+</head>
+<body>
+<main id="home">
+  <div class="collage">
+  <div class="sky"><span class="tear down"></span></div>
+  <img class="art" id="vinyl" src="static/art/vinyl.png" alt="">
+  <img class="art" id="sax" src="static/art/sax.png" alt="">
+  <header class="masthead">
+    <h1 aria-label="Scoreplay"><i>S</i><i>c</i><i>o</i><i>r</i><i>e</i><i>p</i><i>l</i><i>a</i><i>y</i></h1>
+    <p>Hear the page before you play it.</p>
+  </header>
+
+  <section class="hero" aria-label="Try it: tap the notes">
+    <div id="hero-staff"></div>
+    <p class="hint">Tap a note to hear it. Your own music works the same way.</p>
+  </section>
+  </div>
+
+  <section class="stand" id="drop">
+    <span class="tear up"></span><span class="tear down"></span>
+    <div>
+      <h2>Put your sheet music here</h2>
+      <p>Play the pieces on the shelf, or open your own MusicXML or MIDI. Only you can see what you open.</p>
+    </div>
+    <div class="choices">
+    <a class="main" id="mine" hidden target="_blank" rel="noopener" href="http://127.0.0.1:5151/?upload=1" title="Opens Scoreplay on this Mac. Start it first.">Upload a PDF or photo</a>
+    <a class="main" id="ownsite" hidden target="_blank" rel="noopener" href="https://itzzmeeneha.github.io/ScorePlay/?owner=1">Open my website</a>
+    <button class="main" id="choose">Open MusicXML or MIDI</button>
+    <a class="main" id="getapp" href="https://github.com/itzzmeeneha/ScorePlay#start-it">Download the app for PDFs and photos</a>
+    </div>
+    <input type="file" id="file" hidden multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.webp,.bmp,.tif,.tiff,.mxl,.musicxml,.xml,.mid,.midi,.mscz">
+  </section>
+
+  <section class="shelf">
+    <h2>Your shelf</h2>
+    <p id="stage" hidden></p>
+    <div id="covers"></div>
+    <div class="about">
+      <p><b>Have a PDF or a photo?</b> Reading pictures needs the <a href="https://github.com/itzzmeeneha/ScorePlay#start-it">free downloadable app</a>. MuseScore can export MusicXML.</p>
+      <p>Your pieces are kept only in this browser. Clearing its data removes them, so use Fix notes, then Save a copy, to keep one.</p>
+      <p><a href="https://github.com/itzzmeeneha/ScorePlay">Source code</a> (AGPL-3.0) &nbsp; <a href="https://github.com/itzzmeeneha/ScorePlay/tree/main/licences">Credits</a></p>
+    </div>
+    <img class="art" id="accordion" src="static/art/accordion.png" alt="">
+    <img class="art" id="gramophone" src="static/art/gramophone.png" alt="">
+  </section>
+</main>
+
+<main id="reader" hidden>
+  <header class="topbar">
+    <button id="back" title="Back to the shelf"><svg viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></svg><span>Shelf</span></button>
+    <div class="what"><h1 id="title"></h1><span id="composer"></span></div>
+    <div id="views" role="group" aria-label="Which page to show" hidden><button data-view="page">My page</button><button data-view="clean">Clean copy</button></div>
+    <nav>
+      <button data-panel="names" title="Note names">Note names</button>
+      <button data-panel="view" title="Reading comfort">Reading</button>
+      <button data-panel="sound" title="Instruments and hands">Instruments</button>
+      <button data-panel="marks" title="What the marks mean">Marks</button>
+      <button data-panel="ai" title="Theory and checking">Ask and check</button>
+      <button data-panel="publish" id="publish" hidden title="Put this piece on your website">Publish</button>
+      <button data-panel="fix" title="Correct wrong notes">Fix notes <b id="warn" hidden></b></button>
+    </nav>
+    <span class="tear down"></span>
+  </header>
+  <div class="desk">
+    <div id="scroll"><div id="notice" hidden></div><div id="score"></div></div>
+    <aside id="panel" hidden></aside>
+  </div>
+</main>
+
+<footer id="piano">
+  <span class="tear up"></span>
+  <div id="controls" hidden>
+    <div class="group transport">
+      <button id="prev" title="Previous note (←)"><svg viewBox="0 0 20 20"><path d="M13 4 7 10l6 6M5 4v12"/></svg></button>
+      <button id="play" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path class="p1" d="M8 5v14l11-7z"/><path class="p2" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
+      <button id="next" title="Next note (→)"><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6M15 4v12"/></svg></button>
+    </div>
+    <div class="group tempo" title="Drag to change the speed">
+      <label for="speed"><b id="bpm">100</b><span id="pct">100%</span></label>
+      <div class="rod"><i id="weight"></i><input id="speed" type="range" min="20" max="150" value="100" aria-label="Speed, percent of the written tempo"></div>
+    </div>
+    <div class="group" id="hands" role="group" aria-label="Which hand"><button data-hand="1">Right</button><button data-hand="0" class="on">Both</button><button data-hand="2">Left</button></div>
+    <div class="group toggles">
+      <button id="metro" title="Metronome clicks">Metronome</button>
+      <button id="count" title="One bar of clicks before playing">Count-in</button>
+      <button id="loop" data-panel="loop" title="Repeat some bars">Loop</button>
+      <button id="wait" title="The music waits until you play the right notes">Wait for me</button>
+    </div>
+    <output id="now"></output>
+  </div>
+  <div id="felt" role="slider" tabindex="0" aria-label="Position in the piece"><i></i><em></em></div>
+  <div id="keys"></div>
+</footer>
+
+<div id="pop" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="static/js/app.js"></script>
+</body>
+</html>
