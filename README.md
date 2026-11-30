@@ -60,11 +60,12 @@ Then open http://127.0.0.1:5151. Press Ctrl+C in the Terminal window to stop.
 Easy things to try changing: the `LEVEL` numbers (how loud p, mf, f are), `TEMPO_WORDS`
 (how fast Allegro is), or the staccato `factor`, all in `reader/performer.py`. Restart to hear it.
 
-## Parts and licences
+## Licence
 
-homr (AGPL-3.0), Verovio (LGPL-3.0), SpessaSynth (Apache-2.0), GeneralUser GS sound bank
-by S. Christian Collins, Bodoni Moda and Atkinson Hyperlegible fonts (OFL). If you ever put this
-online, check the AGPL terms of homr first.
+Copyright (C) 2026 Neha N. Scoreplay is free software under the GNU Affero General Public License v3.0: see `LICENSE`.
+You may use, share and change it, but if you share it or run it as a website you must also share your source under
+the same licence. It comes with no warranty. Parts made by other people keep their own licences: see `licences/`.
+The starter pieces are by long-dead composers or written for this app.
 
 ## Ask and check
 
