@@ -32,7 +32,7 @@ h2,#panel h2,.shelf h2,.stand h2{font-family:var(--type);font-weight:700;letter-
 .masthead p{display:inline-block;margin-top:24px;padding:5px 13px 6px;background:var(--cream);color:#2b1d0e;font:17px/1.3 var(--type);transform:rotate(-1deg);box-shadow:1px 2px 0 #0003}
 .art{position:absolute;pointer-events:none;user-select:none;filter:drop-shadow(2px 4px 2px #0004)}
 #vinyl{width:min(36vw,500px);right:max(-130px,-9vw);top:max(-225px,-16.5vw);z-index:2;transition:rotate .9s cubic-bezier(.2,.7,.3,1)}
-#sax{height:430px;left:-18px;top:38px;z-index:2;rotate:-3deg}
+#sax{height:clamp(270px,27vw,430px);left:-18px;top:38px;z-index:2;rotate:-3deg}
 .hero{background:none;margin:0;padding:0 0 26px;position:relative;z-index:1;overflow:visible}
 #hero-staff{padding-left:clamp(0px,17vw,235px)}
 #hero-staff svg{max-height:250px}
