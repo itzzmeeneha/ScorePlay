@@ -1,0 +1,242 @@
+[
+ {
+  "id": "g1-czernyc-160-eight-measure-exercises-no-1",
+  "title": "160 Eight-Measure Exercises, No. 1",
+  "work": "Op. 821, No. 1",
+  "composer": "CzernyC",
+  "grade": 1,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/CzernyC/Op_821/Czerny_Op_821_No_001/Czerny_Op_821_No_001-a4.pdf"
+ },
+ {
+  "id": "g1-diabelli-28-melodische-ubungsstucke-no-1",
+  "title": "28 melodische Übungsstücke (No. 1)",
+  "work": "Op. 149",
+  "composer": "DiabelliA",
+  "grade": 1,
+  "split": "final",
+  "licence": "Creative Commons Attribution-ShareAlike 3.0",
+  "source": "https://www.mutopiaproject.org/ftp/DiabelliA/O149/diabeli.op149.1/diabeli.op149.1-a4.pdf"
+ },
+ {
+  "id": "g1-schumann-album-pour-la-jeunesse-1-melodi",
+  "title": "Album pour la jeunesse - 1.Mélodie",
+  "work": "O 68 n°1",
+  "composer": "SchumannR",
+  "grade": 1,
+  "split": "final",
+  "licence": "Creative Commons Attribution-ShareAlike 2.5",
+  "source": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-01-melodie/schumann-op68-01-melodie-a4.pdf"
+ },
+ {
+  "id": "g2-burgmull-la-candeur",
+  "title": "La Candeur",
+  "work": "Opus 100.",
+  "composer": "BurgmullerJFF",
+  "grade": 2,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-01/25EF-01-a4.pdf"
+ },
+ {
+  "id": "g2-schumann-album-pour-la-jeunesse-8-le-cav",
+  "title": "Album pour la jeunesse - 8.Le cavalier sauvage",
+  "work": "O 68 n°8",
+  "composer": "SchumannR",
+  "grade": 2,
+  "split": "final",
+  "licence": "Creative Commons Attribution-ShareAlike 2.5",
+  "source": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-08-cavalier-sauvage/schumann-op68-08-cavalier-sauvage-a4.pdf"
+ },
+ {
+  "id": "g3-burgmull-l-arabesque",
+  "title": "l'Arabesque",
+  "work": "Opus 100.",
+  "composer": "BurgmullerJFF",
+  "grade": 3,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-02/25EF-02-a4.pdf"
+ },
+ {
+  "id": "g3-schumann-album-pour-la-jeunesse-10-le-ga",
+  "title": "Album pour la jeunesse - 10.Le gai laboureur",
+  "work": "O 68 n°10",
+  "composer": "SchumannR",
+  "grade": 3,
+  "split": "final",
+  "licence": "Creative Commons Attribution-ShareAlike 2.5",
+  "source": "https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-10-gai-laboureur/schumann-op68-10-gai-laboureur-a4.pdf"
+ },
+ {
+  "id": "g3-tchaikov-old-french-song",
+  "title": "Old French Song",
+  "work": "Op. 39, No. 16",
+  "composer": "TchaikovskyPI",
+  "grade": 3,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/TchaikovskyPI/O39/16OldFrenchSong/16OldFrenchSong-a4.pdf"
+ },
+ {
+  "id": "g4-burgmull-ballade",
+  "title": "Ballade",
+  "work": "Opus 100.",
+  "composer": "BurgmullerJFF",
+  "grade": 4,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-15/25EF-15-a4.pdf"
+ },
+ {
+  "id": "g4-burgmull-progres",
+  "title": "Progrès",
+  "work": "Opus 100.",
+  "composer": "BurgmullerJFF",
+  "grade": 4,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-06/25EF-06-a4.pdf"
+ },
+ {
+  "id": "g4-schumann-kinderscenen-von-fremden-lander",
+  "title": "Kinderscenen - Von fremden Ländern und Menschen",
+  "work": "O 15 N 1",
+  "composer": "SchumannR",
+  "grade": 4,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No01/SchumannOp15No01-a4.pdf"
+ },
+ {
+  "id": "g5-kuhlauf-sonatine-i-allegro",
+  "title": "Sonatine I - Allegro",
+  "work": "O 20, No. 1: 1",
+  "composer": "KuhlauF",
+  "grade": 5,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/KuhlauF/O20/sonatine-1-allegro/sonatine-1-allegro-a4.pdf"
+ },
+ {
+  "id": "g5-bachjs-invention-1",
+  "title": "Invention 1",
+  "work": "BWV 772",
+  "composer": "BachJS",
+  "grade": 5,
+  "split": "final",
+  "licence": "Creative Commons Attribution-ShareAlike 3.0",
+  "source": "https://www.mutopiaproject.org/ftp/BachJS/BWV772/bach-invention-01/bach-invention-01-a4.pdf"
+ },
+ {
+  "id": "g5-satiee-gymnopedie-no-1",
+  "title": "Gymnopédie No. 1",
+  "work": "",
+  "composer": "SatieE",
+  "grade": 5,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/SatieE/gymnopedie_1/gymnopedie_1-a4.pdf"
+ },
+ {
+  "id": "g5-bachjs-invention-13",
+  "title": "Invention 13",
+  "work": "BWV 784",
+  "composer": "BachJS",
+  "grade": 5,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BachJS/BWV784/bach-invention-13/bach-invention-13-a4.pdf"
+ },
+ {
+  "id": "g6-bachjs-invention-8",
+  "title": "Invention 8",
+  "work": "BWV 779",
+  "composer": "BachJS",
+  "grade": 6,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BachJS/BWV779/bach-invention-08/bach-invention-08-a4.pdf"
+ },
+ {
+  "id": "g6-chopinff-prelude-op-28-no-4-suffocation",
+  "title": "Prelude: Op. 28, No. 4 ('Suffocation')",
+  "work": "Op. 28",
+  "composer": "ChopinFF",
+  "grade": 6,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/ChopinFF/O28/Chop-28-4/Chop-28-4-a4.pdf"
+ },
+ {
+  "id": "g6-haydnfj-sonate-i-iii-presto",
+  "title": "Sonate I, III - Presto",
+  "work": "Hob. XVI:27",
+  "composer": "HaydnFJ",
+  "grade": 6,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/HaydnFJ/HOB-XVI-27/hob-xvi-27-iii-presto/hob-xvi-27-iii-presto-a4.pdf"
+ },
+ {
+  "id": "g7-schubert-moments-musicaux-no-3-in-f-mino",
+  "title": "Moments Musicaux No. 3 in F Minor",
+  "work": "D.780 (Op. 94, No. 3)",
+  "composer": "SchubertF",
+  "grade": 7,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/SchubertF/D780/MomentsNo3/MomentsNo3-a4.pdf"
+ },
+ {
+  "id": "g7-beethove-sonata-no-8-pathetique-2nd-move",
+  "title": "Sonata No. 8 “Pathétique” (2nd Movement: Adagio cantabile)",
+  "work": "Op. 13",
+  "composer": "BeethovenLv",
+  "grade": 7,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-2/pathetique-2-a4.pdf"
+ },
+ {
+  "id": "g7-schumann-kinderscenen-traumerei",
+  "title": "Kinderscenen - Traümerei",
+  "work": "O 15 N 7",
+  "composer": "SchumannR",
+  "grade": 7,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07-a4.pdf"
+ },
+ {
+  "id": "g8-mozartwa-sonate-opus-kv-331-rondo-alla-t",
+  "title": "Sonate Opus KV 331 - Rondo Alla Turca",
+  "work": "KV 331",
+  "composer": "MozartWA",
+  "grade": 8,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_3_RondoAllaTurca/KV331_3_RondoAllaTurca-a4.pdf"
+ },
+ {
+  "id": "g8-debussyc-suite-bergamasque-clair-de-lune",
+  "title": "Suite Bergamasque: Clair de Lune",
+  "work": "L75",
+  "composer": "DebussyC",
+  "grade": 8,
+  "split": "tune",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/DebussyC/L75/debussy_Ste_Bergamesq_Clair/debussy_Ste_Bergamesq_Clair-a4.pdf"
+ },
+ {
+  "id": "g8-beethove-sonata-no-1-1st-movement-allegr",
+  "title": "Sonata No. 1 (1st Movement: Allegro)",
+  "work": "Op. 2, No. 1",
+  "composer": "BeethovenLv",
+  "grade": 8,
+  "split": "final",
+  "licence": "Public Domain",
+  "source": "https://www.mutopiaproject.org/ftp/BeethovenLv/O2/LVB_Sonate_02no1_1/LVB_Sonate_02no1_1-a4.pdf"
+ }
+]

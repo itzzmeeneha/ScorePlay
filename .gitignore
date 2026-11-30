@@ -1,0 +1,8 @@
+.venv/
+data/
+__pycache__/
+.DS_Store
+testing/scores/
+testing/rejected/cache/
+*.log
+.claude/

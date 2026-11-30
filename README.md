@@ -1,0 +1,94 @@
+# Scoreplay
+
+A sheet music reader you can listen to. It runs only on your Mac.
+
+## Start it
+
+Double-click `start.command`, or run:
+
+```bash
+./start.command
+```
+
+Then open http://127.0.0.1:5151. Press Ctrl+C in the Terminal window to stop.
+
+## Use it
+
+| I want to | Do this |
+| --- | --- |
+| Add music | Drop in a PDF, photo, MusicXML or MIDI file |
+| Play or pause | Space |
+| Go one note at a time | Left and right arrow keys |
+| Hear one note | Click it |
+| Change speed | Drag the brass weight |
+| Loop a hard bar | Click an empty spot in the bar, then "Loop this bar" |
+| Practise one hand | Right / Both / Left |
+| Make the music wait for me | "Wait for me", then play the green keys (or a MIDI keyboard in Chrome) |
+| Switch between my page and the redrawn copy | My page / Clean copy |
+| Hide or change the note bubbles | Note names |
+| Show or hide the moving red line | Reading, then "Show the moving line" |
+| See only one line at a time | Reading, then "Focus on one line" |
+| Fix a wrong note | Fix notes, click the note, use the buttons or A to G and the up/down arrows |
+| Rename a piece | Click its title |
+
+## How good is the reading?
+
+- MusicXML and MIDI files are not guessed: the notes come straight from the file.
+- PDFs and photos are read by an AI (homr) and can contain mistakes. Compare with your page.
+- It reads notes, rhythm, slurs, loudness letters, accents, repeats and endings.
+- It also reads tempo numbers, rit., D.S., D.C., To Coda, Coda and Fine when they are printed as words.
+- It does not read hairpins (< >), pedal or the segno sign (add those in Fix notes), or octave lines (8va).
+- A dashed bubble could not be matched to a printed note, so check it (some are fine). Fix notes lists them.
+- Drum pages from pictures are weak (about 3 in 4 hits right in testing). Guitar tab and handwriting are not supported. For those, use MusicXML or MIDI.
+- For a scanned guitar, bass or drum page, choose the instrument in Instruments. That also fixes the octave.
+
+## How it works (Python first)
+
+| File | Job |
+| --- | --- |
+| `app.py` | The web server. Start reading here. |
+| `reader/performer.py` | Turns the score into exact times, lengths and loudness |
+| `reader/importer.py` | Opens MusicXML and MIDI files |
+| `reader/scanner.py` | Runs the AI on PDFs and photos |
+| `reader/repair.py` | Mends bars that came out too long |
+| `reader/locator.py`, `reader/placer.py` | Find the printed notes and tie bubbles to them |
+| `reader/editor.py`, `reader/marks.py` | Corrections, tempo, jumps |
+| `reader/library.py` | Saves your pieces in `data/` |
+| `static/` | The page you see (HTML, CSS, JavaScript). The collage look is `collage.css` |
+| `make_art.py` | Draws the halftone pictures and torn paper in `static/art/` |
+
+Easy things to try changing: the `LEVEL` numbers (how loud p, mf, f are), `TEMPO_WORDS`
+(how fast Allegro is), or the staccato `factor`, all in `reader/performer.py`. Restart to hear it.
+
+## Parts and licences
+
+homr (AGPL-3.0), Verovio (LGPL-3.0), SpessaSynth (Apache-2.0), GeneralUser GS sound bank
+by S. Christian Collins, Bodoni Moda and Atkinson Hyperlegible fonts (OFL). If you ever put this
+online, check the AGPL terms of homr first.
+
+## Ask and check
+
+Open **Ask and check** and type a question about music, a mark, the app or your piece. Facts about the piece and
+theory are worked out by rule (`reader/ask.py`, `reader/knowledge.py`); if it doesn't know, it says so. If Apple
+Intelligence is switched on, open questions go to the AI built into macOS 26 (free, stays on this Mac) and are
+labelled, because that AI can be wrong. **Marks** lets you hear each mark: the same notes without it and with it.
+
+For scanned pieces the checker reads every page three times, lets the readings vote, and applies safe tie and 8va rules.
+
+| File | Job |
+| --- | --- |
+| `reader/theory.py` | Grade 1-8 theory as rules |
+| `reader/tutor.py` | Works out key and harmony for each bar |
+| `reader/ask.py`, `reader/knowledge.py` | Answers questions |
+| `reader/ondevice.py` | The optional AI built into macOS |
+| `reader/examples.py`, `reader/notation.py` | The playable examples in Marks |
+| `reader/second.py` | Extra readings and the vote |
+| `reader/rules.py` | Safe notation rules |
+| `testing/` | The tests. `theory_exam.py` and `final.py` can be rerun |
+
+Results on 15 pieces never used for tuning, each as a PDF and as a simulated phone photo (30 tests,
+20,132 notes): wrong plus missing notes fell from 486 to 399. 7 tests improved, 20 stayed the same,
+3 got worse. Note accuracy (F1) 98.79% to 99.01%. Nearly all of that came from voting; the rules alone
+made no net difference on unseen pieces (486 to 487). A 16th piece, Diabelli Op.149 no.1, was left out because
+it is a four-hands duet and the true MIDI plays both players at once; there errors went from 533 to 623.
+A small trained model and "copy the matching bar" were tried and rejected: see `testing/rejected/`.

@@ -1,0 +1,1250 @@
+{
+ "g1-diabelli-28-melodische-ubungsstucke-no-1": {
+  "grade": 1,
+  "old": {
+   "f1": 0.725,
+   "precision": 0.7871,
+   "recall": 0.6721,
+   "rhythm": 1.0,
+   "wrong": 112,
+   "missing": 202,
+   "want": 616,
+   "got": 526
+  },
+  "rules": {
+   "f1": 0.6721,
+   "precision": 0.6721,
+   "recall": 0.6721,
+   "rhythm": 1.0,
+   "wrong": 202,
+   "missing": 202,
+   "want": 616,
+   "got": 616
+  },
+  "new": {
+   "f1": 0.6721,
+   "precision": 0.6721,
+   "recall": 0.6721,
+   "rhythm": 1.0,
+   "wrong": 202,
+   "missing": 202,
+   "want": 616,
+   "got": 616
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 54
+  },
+  "seconds": 133
+ },
+ "g1-schumann-album-pour-la-jeunesse-1-melodi": {
+  "grade": 1,
+  "old": {
+   "f1": 0.9983,
+   "precision": 1.0,
+   "recall": 0.9967,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 303,
+   "got": 302
+  },
+  "rules": {
+   "f1": 0.9983,
+   "precision": 1.0,
+   "recall": 0.9967,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 303,
+   "got": 302
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 303,
+   "got": 303
+  },
+  "vote": {
+   "changed": 1,
+   "split": 0,
+   "bars": 20
+  },
+  "seconds": 75
+ },
+ "g2-schumann-album-pour-la-jeunesse-8-le-cav": {
+  "grade": 2,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 417,
+   "got": 417
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 417,
+   "got": 417
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 417,
+   "got": 417
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 27
+  },
+  "seconds": 89
+ },
+ "g3-schumann-album-pour-la-jeunesse-10-le-ga": {
+  "grade": 3,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 352,
+   "got": 352
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 352,
+   "got": 352
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 352,
+   "got": 352
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 21
+  },
+  "seconds": 95
+ },
+ "g3-tchaikov-old-french-song": {
+  "grade": 3,
+  "old": {
+   "f1": 0.9973,
+   "precision": 1.0,
+   "recall": 0.9947,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 188,
+   "got": 187
+  },
+  "rules": {
+   "f1": 0.9973,
+   "precision": 1.0,
+   "recall": 0.9947,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 188,
+   "got": 187
+  },
+  "new": {
+   "f1": 0.9973,
+   "precision": 1.0,
+   "recall": 0.9947,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 188,
+   "got": 187
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 33
+  },
+  "seconds": 81
+ },
+ "g4-burgmull-progres": {
+  "grade": 4,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 213,
+   "got": 213
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 213,
+   "got": 213
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 213,
+   "got": 213
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 16
+  },
+  "seconds": 53
+ },
+ "g4-schumann-kinderscenen-von-fremden-lander": {
+  "grade": 4,
+  "old": {
+   "f1": 0.914,
+   "precision": 0.9182,
+   "recall": 0.9099,
+   "rhythm": 0.4839,
+   "wrong": 18,
+   "missing": 20,
+   "want": 222,
+   "got": 220
+  },
+  "rules": {
+   "f1": 0.914,
+   "precision": 0.9182,
+   "recall": 0.9099,
+   "rhythm": 0.4839,
+   "wrong": 18,
+   "missing": 20,
+   "want": 222,
+   "got": 220
+  },
+  "new": {
+   "f1": 0.914,
+   "precision": 0.9182,
+   "recall": 0.9099,
+   "rhythm": 0.4839,
+   "wrong": 18,
+   "missing": 20,
+   "want": 222,
+   "got": 220
+  },
+  "vote": {
+   "changed": 0,
+   "split": 17,
+   "bars": 22
+  },
+  "seconds": 39
+ },
+ "g5-bachjs-invention-1": {
+  "grade": 5,
+  "old": {
+   "f1": 0.9989,
+   "precision": 0.9978,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 457,
+   "got": 458
+  },
+  "rules": {
+   "f1": 0.9989,
+   "precision": 0.9978,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 457,
+   "got": 458
+  },
+  "new": {
+   "f1": 0.9989,
+   "precision": 0.9978,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 457,
+   "got": 458
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 22
+  },
+  "seconds": 84
+ },
+ "g5-satiee-gymnopedie-no-1": {
+  "grade": 5,
+  "old": {
+   "f1": 0.9947,
+   "precision": 0.9895,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 3,
+   "missing": 0,
+   "want": 282,
+   "got": 285
+  },
+  "rules": {
+   "f1": 0.9947,
+   "precision": 0.9895,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 3,
+   "missing": 0,
+   "want": 282,
+   "got": 285
+  },
+  "new": {
+   "f1": 0.9947,
+   "precision": 0.9895,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 3,
+   "missing": 0,
+   "want": 282,
+   "got": 285
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 48
+  },
+  "seconds": 69
+ },
+ "g5-bachjs-invention-13": {
+  "grade": 5,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 564,
+   "got": 564
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 564,
+   "got": 564
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 564,
+   "got": 564
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 25
+  },
+  "seconds": 82
+ },
+ "g6-chopinff-prelude-op-28-no-4-suffocation": {
+  "grade": 6,
+  "old": {
+   "f1": 0.9917,
+   "precision": 0.9917,
+   "recall": 0.9917,
+   "rhythm": 1.0,
+   "wrong": 5,
+   "missing": 5,
+   "want": 600,
+   "got": 600
+  },
+  "rules": {
+   "f1": 0.9917,
+   "precision": 0.9917,
+   "recall": 0.9917,
+   "rhythm": 1.0,
+   "wrong": 5,
+   "missing": 5,
+   "want": 600,
+   "got": 600
+  },
+  "new": {
+   "f1": 0.9917,
+   "precision": 0.9917,
+   "recall": 0.9917,
+   "rhythm": 1.0,
+   "wrong": 5,
+   "missing": 5,
+   "want": 600,
+   "got": 600
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 26
+  },
+  "seconds": 65
+ },
+ "g6-haydnfj-sonate-i-iii-presto": {
+  "grade": 6,
+  "old": {
+   "f1": 0.9979,
+   "precision": 0.9967,
+   "recall": 0.9992,
+   "rhythm": 0.9988,
+   "wrong": 4,
+   "missing": 1,
+   "want": 1211,
+   "got": 1214
+  },
+  "rules": {
+   "f1": 0.9979,
+   "precision": 0.9967,
+   "recall": 0.9992,
+   "rhythm": 0.9988,
+   "wrong": 4,
+   "missing": 1,
+   "want": 1211,
+   "got": 1214
+  },
+  "new": {
+   "f1": 0.9979,
+   "precision": 0.9967,
+   "recall": 0.9992,
+   "rhythm": 0.9988,
+   "wrong": 4,
+   "missing": 1,
+   "want": 1211,
+   "got": 1214
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 160
+  },
+  "seconds": 173
+ },
+ "g7-beethove-sonata-no-8-pathetique-2nd-move": {
+  "grade": 7,
+  "old": {
+   "f1": 0.9749,
+   "precision": 0.9737,
+   "recall": 0.9761,
+   "rhythm": 0.9944,
+   "wrong": 43,
+   "missing": 39,
+   "want": 1629,
+   "got": 1633
+  },
+  "rules": {
+   "f1": 0.9752,
+   "precision": 0.9743,
+   "recall": 0.9761,
+   "rhythm": 0.9944,
+   "wrong": 42,
+   "missing": 39,
+   "want": 1629,
+   "got": 1632
+  },
+  "new": {
+   "f1": 0.977,
+   "precision": 0.9761,
+   "recall": 0.9779,
+   "rhythm": 0.9972,
+   "wrong": 39,
+   "missing": 36,
+   "want": 1629,
+   "got": 1632
+  },
+  "vote": {
+   "changed": 2,
+   "split": 2,
+   "bars": 73
+  },
+  "seconds": 209
+ },
+ "g7-schumann-kinderscenen-traumerei": {
+  "grade": 7,
+  "old": {
+   "f1": 0.9347,
+   "precision": 0.9014,
+   "recall": 0.9705,
+   "rhythm": 0.8712,
+   "wrong": 36,
+   "missing": 10,
+   "want": 339,
+   "got": 365
+  },
+  "rules": {
+   "f1": 0.94,
+   "precision": 0.9114,
+   "recall": 0.9705,
+   "rhythm": 0.8712,
+   "wrong": 32,
+   "missing": 10,
+   "want": 339,
+   "got": 361
+  },
+  "new": {
+   "f1": 0.943,
+   "precision": 0.9118,
+   "recall": 0.9764,
+   "rhythm": 0.8896,
+   "wrong": 32,
+   "missing": 8,
+   "want": 339,
+   "got": 363
+  },
+  "vote": {
+   "changed": 4,
+   "split": 7,
+   "bars": 25
+  },
+  "seconds": 58
+ },
+ "g8-mozartwa-sonate-opus-kv-331-rondo-alla-t": {
+  "grade": 8,
+  "old": {
+   "f1": 0.996,
+   "precision": 0.9969,
+   "recall": 0.995,
+   "rhythm": 0.9989,
+   "wrong": 5,
+   "missing": 8,
+   "want": 1614,
+   "got": 1611
+  },
+  "rules": {
+   "f1": 0.9941,
+   "precision": 0.9969,
+   "recall": 0.9913,
+   "rhythm": 0.9989,
+   "wrong": 5,
+   "missing": 14,
+   "want": 1614,
+   "got": 1605
+  },
+  "new": {
+   "f1": 0.9935,
+   "precision": 0.9963,
+   "recall": 0.9907,
+   "rhythm": 0.9989,
+   "wrong": 6,
+   "missing": 15,
+   "want": 1614,
+   "got": 1605
+  },
+  "vote": {
+   "changed": 1,
+   "split": 1,
+   "bars": 138
+  },
+  "seconds": 227
+ },
+ "g8-beethove-sonata-no-1-1st-movement-allegr": {
+  "grade": 8,
+  "old": {
+   "f1": 0.9937,
+   "precision": 0.9923,
+   "recall": 0.9952,
+   "rhythm": 0.994,
+   "wrong": 13,
+   "missing": 8,
+   "want": 1675,
+   "got": 1680
+  },
+  "rules": {
+   "f1": 0.994,
+   "precision": 0.9929,
+   "recall": 0.9952,
+   "rhythm": 0.994,
+   "wrong": 12,
+   "missing": 8,
+   "want": 1675,
+   "got": 1679
+  },
+  "new": {
+   "f1": 0.9976,
+   "precision": 0.9976,
+   "recall": 0.9976,
+   "rhythm": 0.994,
+   "wrong": 4,
+   "missing": 4,
+   "want": 1675,
+   "got": 1675
+  },
+  "vote": {
+   "changed": 2,
+   "split": 0,
+   "bars": 154
+  },
+  "seconds": 280
+ },
+ "g1-diabelli-28-melodische-ubungsstucke-no-1--photo": {
+  "grade": 1,
+  "old": {
+   "f1": 0.792,
+   "precision": 0.9542,
+   "recall": 0.6769,
+   "rhythm": 0.9947,
+   "wrong": 20,
+   "missing": 199,
+   "want": 616,
+   "got": 437
+  },
+  "rules": {
+   "f1": 0.792,
+   "precision": 0.9542,
+   "recall": 0.6769,
+   "rhythm": 0.9947,
+   "wrong": 20,
+   "missing": 199,
+   "want": 616,
+   "got": 437
+  },
+  "new": {
+   "f1": 0.792,
+   "precision": 0.9542,
+   "recall": 0.6769,
+   "rhythm": 0.9947,
+   "wrong": 20,
+   "missing": 199,
+   "want": 616,
+   "got": 437
+  },
+  "vote": {
+   "changed": 0,
+   "split": 7,
+   "bars": 53
+  },
+  "seconds": 68
+ },
+ "g1-schumann-album-pour-la-jeunesse-1-melodi--photo": {
+  "grade": 1,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 303,
+   "got": 303
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 303,
+   "got": 303
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 303,
+   "got": 303
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 20
+  },
+  "seconds": 43
+ },
+ "g2-schumann-album-pour-la-jeunesse-8-le-cav--photo": {
+  "grade": 2,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 417,
+   "got": 417
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 417,
+   "got": 417
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 417,
+   "got": 417
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 27
+  },
+  "seconds": 56
+ },
+ "g3-schumann-album-pour-la-jeunesse-10-le-ga--photo": {
+  "grade": 3,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 352,
+   "got": 352
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 352,
+   "got": 352
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 352,
+   "got": 352
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 21
+  },
+  "seconds": 54
+ },
+ "g3-tchaikov-old-french-song--photo": {
+  "grade": 3,
+  "old": {
+   "f1": 0.9973,
+   "precision": 1.0,
+   "recall": 0.9947,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 188,
+   "got": 187
+  },
+  "rules": {
+   "f1": 0.9973,
+   "precision": 1.0,
+   "recall": 0.9947,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 188,
+   "got": 187
+  },
+  "new": {
+   "f1": 0.9973,
+   "precision": 1.0,
+   "recall": 0.9947,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 1,
+   "want": 188,
+   "got": 187
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 33
+  },
+  "seconds": 58
+ },
+ "g4-burgmull-progres--photo": {
+  "grade": 4,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 213,
+   "got": 213
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 213,
+   "got": 213
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 213,
+   "got": 213
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 16
+  },
+  "seconds": 37
+ },
+ "g4-schumann-kinderscenen-von-fremden-lander--photo": {
+  "grade": 4,
+  "old": {
+   "f1": 0.8764,
+   "precision": 0.8744,
+   "recall": 0.8784,
+   "rhythm": 0.3203,
+   "wrong": 28,
+   "missing": 27,
+   "want": 222,
+   "got": 223
+  },
+  "rules": {
+   "f1": 0.8764,
+   "precision": 0.8744,
+   "recall": 0.8784,
+   "rhythm": 0.3203,
+   "wrong": 28,
+   "missing": 27,
+   "want": 222,
+   "got": 223
+  },
+  "new": {
+   "f1": 0.8894,
+   "precision": 0.8914,
+   "recall": 0.8874,
+   "rhythm": 0.3333,
+   "wrong": 24,
+   "missing": 25,
+   "want": 222,
+   "got": 221
+  },
+  "vote": {
+   "changed": 4,
+   "split": 11,
+   "bars": 22
+  },
+  "seconds": 40
+ },
+ "g5-bachjs-invention-1--photo": {
+  "grade": 5,
+  "old": {
+   "f1": 0.9989,
+   "precision": 0.9978,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 457,
+   "got": 458
+  },
+  "rules": {
+   "f1": 0.9989,
+   "precision": 0.9978,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 457,
+   "got": 458
+  },
+  "new": {
+   "f1": 0.9989,
+   "precision": 0.9978,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 457,
+   "got": 458
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 22
+  },
+  "seconds": 82
+ },
+ "g5-satiee-gymnopedie-no-1--photo": {
+  "grade": 5,
+  "old": {
+   "f1": 0.9982,
+   "precision": 0.9965,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 282,
+   "got": 283
+  },
+  "rules": {
+   "f1": 0.9982,
+   "precision": 0.9965,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 282,
+   "got": 283
+  },
+  "new": {
+   "f1": 0.9982,
+   "precision": 0.9965,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 0,
+   "want": 282,
+   "got": 283
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 48
+  },
+  "seconds": 73
+ },
+ "g5-bachjs-invention-13--photo": {
+  "grade": 5,
+  "old": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 564,
+   "got": 564
+  },
+  "rules": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 564,
+   "got": 564
+  },
+  "new": {
+   "f1": 1.0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rhythm": 1.0,
+   "wrong": 0,
+   "missing": 0,
+   "want": 564,
+   "got": 564
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 25
+  },
+  "seconds": 90
+ },
+ "g6-chopinff-prelude-op-28-no-4-suffocation--photo": {
+  "grade": 6,
+  "old": {
+   "f1": 0.9983,
+   "precision": 0.9983,
+   "recall": 0.9983,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 1,
+   "want": 600,
+   "got": 600
+  },
+  "rules": {
+   "f1": 0.9983,
+   "precision": 0.9983,
+   "recall": 0.9983,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 1,
+   "want": 600,
+   "got": 600
+  },
+  "new": {
+   "f1": 0.9983,
+   "precision": 0.9983,
+   "recall": 0.9983,
+   "rhythm": 1.0,
+   "wrong": 1,
+   "missing": 1,
+   "want": 600,
+   "got": 600
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 26
+  },
+  "seconds": 69
+ },
+ "g6-haydnfj-sonate-i-iii-presto--photo": {
+  "grade": 6,
+  "old": {
+   "f1": 0.9979,
+   "precision": 0.9967,
+   "recall": 0.9992,
+   "rhythm": 0.9988,
+   "wrong": 4,
+   "missing": 1,
+   "want": 1211,
+   "got": 1214
+  },
+  "rules": {
+   "f1": 0.9979,
+   "precision": 0.9967,
+   "recall": 0.9992,
+   "rhythm": 0.9988,
+   "wrong": 4,
+   "missing": 1,
+   "want": 1211,
+   "got": 1214
+  },
+  "new": {
+   "f1": 0.9979,
+   "precision": 0.9967,
+   "recall": 0.9992,
+   "rhythm": 0.9988,
+   "wrong": 4,
+   "missing": 1,
+   "want": 1211,
+   "got": 1214
+  },
+  "vote": {
+   "changed": 0,
+   "split": 0,
+   "bars": 160
+  },
+  "seconds": 207
+ },
+ "g7-beethove-sonata-no-8-pathetique-2nd-move--photo": {
+  "grade": 7,
+  "old": {
+   "f1": 0.9622,
+   "precision": 0.9631,
+   "recall": 0.9613,
+   "rhythm": 0.9929,
+   "wrong": 60,
+   "missing": 63,
+   "want": 1629,
+   "got": 1626
+  },
+  "rules": {
+   "f1": 0.9625,
+   "precision": 0.9637,
+   "recall": 0.9613,
+   "rhythm": 0.9929,
+   "wrong": 59,
+   "missing": 63,
+   "want": 1629,
+   "got": 1625
+  },
+  "new": {
+   "f1": 0.984,
+   "precision": 0.9834,
+   "recall": 0.9847,
+   "rhythm": 0.993,
+   "wrong": 27,
+   "missing": 25,
+   "want": 1629,
+   "got": 1631
+  },
+  "vote": {
+   "changed": 7,
+   "split": 4,
+   "bars": 73
+  },
+  "seconds": 218
+ },
+ "g7-schumann-kinderscenen-traumerei--photo": {
+  "grade": 7,
+  "old": {
+   "f1": 0.9331,
+   "precision": 0.9011,
+   "recall": 0.9676,
+   "rhythm": 0.908,
+   "wrong": 36,
+   "missing": 11,
+   "want": 339,
+   "got": 364
+  },
+  "rules": {
+   "f1": 0.9371,
+   "precision": 0.9086,
+   "recall": 0.9676,
+   "rhythm": 0.908,
+   "wrong": 33,
+   "missing": 11,
+   "want": 339,
+   "got": 361
+  },
+  "new": {
+   "f1": 0.9385,
+   "precision": 0.9111,
+   "recall": 0.9676,
+   "rhythm": 0.9264,
+   "wrong": 32,
+   "missing": 11,
+   "want": 339,
+   "got": 360
+  },
+  "vote": {
+   "changed": 2,
+   "split": 4,
+   "bars": 25
+  },
+  "seconds": 74
+ },
+ "g8-mozartwa-sonate-opus-kv-331-rondo-alla-t--photo": {
+  "grade": 8,
+  "old": {
+   "f1": 0.9947,
+   "precision": 0.9957,
+   "recall": 0.9938,
+   "rhythm": 1.0,
+   "wrong": 7,
+   "missing": 10,
+   "want": 1614,
+   "got": 1611
+  },
+  "rules": {
+   "f1": 0.9929,
+   "precision": 0.9956,
+   "recall": 0.9901,
+   "rhythm": 1.0,
+   "wrong": 7,
+   "missing": 16,
+   "want": 1614,
+   "got": 1605
+  },
+  "new": {
+   "f1": 0.9935,
+   "precision": 0.9963,
+   "recall": 0.9907,
+   "rhythm": 1.0,
+   "wrong": 6,
+   "missing": 15,
+   "want": 1614,
+   "got": 1605
+  },
+  "vote": {
+   "changed": 1,
+   "split": 0,
+   "bars": 137
+  },
+  "seconds": 226
+ },
+ "g8-beethove-sonata-no-1-1st-movement-allegr--photo": {
+  "grade": 8,
+  "old": {
+   "f1": 0.9961,
+   "precision": 0.9958,
+   "recall": 0.9964,
+   "rhythm": 0.994,
+   "wrong": 7,
+   "missing": 6,
+   "want": 1675,
+   "got": 1676
+  },
+  "rules": {
+   "f1": 0.9964,
+   "precision": 0.9964,
+   "recall": 0.9964,
+   "rhythm": 0.994,
+   "wrong": 6,
+   "missing": 6,
+   "want": 1675,
+   "got": 1675
+  },
+  "new": {
+   "f1": 0.9934,
+   "precision": 0.9923,
+   "recall": 0.9946,
+   "rhythm": 0.994,
+   "wrong": 13,
+   "missing": 9,
+   "want": 1675,
+   "got": 1679
+  },
+  "vote": {
+   "changed": 2,
+   "split": 0,
+   "bars": 154
+  },
+  "seconds": 268
+ }
+}
