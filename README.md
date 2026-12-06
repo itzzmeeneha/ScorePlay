@@ -1,6 +1,6 @@
 # Scoreplay
 
-A sheet music reader you can listen to. It runs only on your Mac.
+A sheet music reader you can listen to.
 
 ## Use it online
 
